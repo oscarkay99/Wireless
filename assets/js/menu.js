@@ -3,6 +3,8 @@ export function initMobileMenu() {
   const mobileMenu = document.getElementById('mobile-menu');
   const menuClose  = document.getElementById('mobile-menu-close');
 
+  const iconColor = (menuBtn && menuBtn.dataset.iconColor) || '#fff';
+
   function openMenu() {
     mobileMenu.style.display       = 'flex';
     mobileMenu.style.flexDirection = 'column';
@@ -11,9 +13,9 @@ export function initMobileMenu() {
       const icon = menuBtn.querySelector('i');
       if (icon) {
         icon.className = 'text-2xl ph ph-x';
-        icon.style.color = '#fff';
+        icon.style.color = iconColor;
       }
-      menuBtn.style.color = '#fff';
+      menuBtn.style.color = iconColor;
     }
   }
 
@@ -24,9 +26,9 @@ export function initMobileMenu() {
       const icon = menuBtn.querySelector('i');
       if (icon) {
         icon.className = 'text-2xl ph ph-list';
-        icon.style.color = '#fff';
+        icon.style.color = iconColor;
       }
-      menuBtn.style.color = '#fff';
+      menuBtn.style.color = iconColor;
     }
   }
 

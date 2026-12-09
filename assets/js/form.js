@@ -1,46 +1,21 @@
-export function initDeviceToggle() {
-  const deviceInput = document.querySelector('input[name="device"]');
-  const deviceBtns  = Array.from(document.querySelectorAll('#device-buttons button'));
-
-  deviceBtns.forEach(btn => {
+function initChipGroup(groupId, inputName) {
+  const input = document.querySelector(`input[name="${inputName}"]`);
+  const btns  = Array.from(document.querySelectorAll(`#${groupId} button`));
+  btns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const wasActive = btn.classList.contains('bg-primary-500');
-      deviceBtns.forEach(b => {
-        b.classList.remove('bg-primary-500', 'text-background-50', 'border-primary-500');
-        b.classList.add('bg-background-50', 'text-foreground-700', 'border-background-300');
-      });
-      if (!wasActive) {
-        btn.classList.add('bg-primary-500', 'text-background-50', 'border-primary-500');
-        btn.classList.remove('bg-background-50', 'text-foreground-700', 'border-background-300');
-        if (deviceInput) deviceInput.value = btn.textContent.trim();
-      } else if (deviceInput) {
-        deviceInput.value = '';
-      }
+      const wasActive = btn.classList.contains('is-active');
+      btns.forEach(b => { b.classList.remove('is-active'); b.setAttribute('aria-pressed', 'false'); });
+      if (!wasActive) { btn.classList.add('is-active'); btn.setAttribute('aria-pressed', 'true'); }
+      if (input) input.value = wasActive ? '' : btn.textContent.trim();
     });
   });
 }
 
-export function initIssueToggle() {
-  const issueInput = document.querySelector('input[name="issue_type"]');
-  const issueBtns  = Array.from(document.querySelectorAll('#issue-buttons button'));
+export function initDeviceToggle() { initChipGroup('device-buttons', 'device'); }
+export function initIssueToggle()  { initChipGroup('issue-buttons', 'issue_type'); }
 
-  issueBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const wasActive = btn.classList.contains('bg-secondary-600');
-      issueBtns.forEach(b => {
-        b.classList.remove('bg-secondary-600', 'text-background-50', 'border-secondary-600');
-        b.classList.add('bg-background-50', 'text-foreground-700', 'border-background-300');
-      });
-      if (!wasActive) {
-        btn.classList.add('bg-secondary-600', 'text-background-50', 'border-secondary-600');
-        btn.classList.remove('bg-background-50', 'text-foreground-700', 'border-background-300');
-        if (issueInput) issueInput.value = btn.textContent.trim();
-      } else if (issueInput) {
-        issueInput.value = '';
-      }
-    });
-  });
-}
+// Bookings are sent to the shop on WhatsApp (no backend needed).
+const BOOKING_WHATSAPP = '233200039371';
 
 export function initBookingForm() {
   const form        = document.getElementById('wireless-book-form');
@@ -52,30 +27,64 @@ export function initBookingForm() {
 
   if (!form || !submitBtn) return;
 
+  const defaultLabel = submitBtn.innerHTML;
+
+  // Inline error message under the button
+  const errBox = document.createElement('p');
+  errBox.setAttribute('role', 'alert');
+  errBox.style.cssText = 'display:none;margin-top:0.75rem;font-size:0.85rem;font-weight:500;color:oklch(var(--primary-600));text-align:center;';
+  submitBtn.insertAdjacentElement('afterend', errBox);
+
+  const showError = (msg, el) => {
+    errBox.textContent = msg;
+    errBox.style.display = 'block';
+    if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (el.focus) el.focus({ preventScroll: true }); }
+  };
+
   form.addEventListener('submit', e => {
     e.preventDefault();
-    submitBtn.disabled   = true;
-    submitBtn.innerHTML  = 'Booking&hellip;';
+    errBox.style.display = 'none';
+
+    const val  = name => (form.elements[name] ? form.elements[name].value.trim() : '');
+    const name  = val('customer_name');
+    const phone = val('customer_phone');
+    const email = val('customer_email');
+    const date  = val('preferred_date');
+    const notes = val('message');
+
+    if (!deviceInput || !deviceInput.value) return showError('Please select your device.', document.getElementById('device-buttons'));
+    if (!issueInput || !issueInput.value)   return showError('Please select the issue type.', document.getElementById('issue-buttons'));
+    if (!name)  return showError('Please enter your full name.', form.elements.customer_name);
+    if (phone.replace(/\D/g, '').length < 9) return showError('Please enter a valid phone number.', form.elements.customer_phone);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Please enter a valid email address.', form.elements.customer_email);
+
+    const lines = [
+      'Hi Wireless, I would like to book a repair.',
+      '',
+      `Device: ${deviceInput.value}`,
+      `Issue: ${issueInput.value}`,
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      `Email: ${email}`,
+    ];
+    if (date)  lines.push(`Preferred date: ${new Date(date + 'T00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}`);
+    if (notes) lines.push('', `Details: ${notes}`);
+
+    const url = `https://wa.me/${BOOKING_WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
+    const win = window.open(url, '_blank', 'noopener');
+    if (!win) window.location.href = url;
+
+    submitBtn.disabled  = true;
+    submitBtn.innerHTML = '<i class="ph ph-check"></i> Opening WhatsApp…';
+
+    form.reset();
+    [...deviceBtns, ...issueBtns].forEach(b => { b.classList.remove('is-active'); b.setAttribute('aria-pressed', 'false'); });
+    if (deviceInput) deviceInput.value = '';
+    if (issueInput)  issueInput.value  = '';
 
     setTimeout(() => {
-      submitBtn.innerHTML = '<i class="ri-check-line"></i> Repair Booked!';
-      form.reset();
-
-      deviceBtns.forEach(b => {
-        b.classList.remove('bg-primary-500', 'text-background-50', 'border-primary-500');
-        b.classList.add('bg-background-50', 'text-foreground-700', 'border-background-300');
-      });
-      issueBtns.forEach(b => {
-        b.classList.remove('bg-secondary-600', 'text-background-50', 'border-secondary-600');
-        b.classList.add('bg-background-50', 'text-foreground-700', 'border-background-300');
-      });
-      if (deviceInput) deviceInput.value = '';
-      if (issueInput)  issueInput.value  = '';
-
-      setTimeout(() => {
-        submitBtn.disabled  = false;
-        submitBtn.innerHTML = 'Schedule Your Repair <i class="ri-arrow-right-line"></i>';
-      }, 3000);
-    }, 1000);
+      submitBtn.disabled  = false;
+      submitBtn.innerHTML = defaultLabel;
+    }, 4000);
   });
 }

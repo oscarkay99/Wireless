@@ -1,7 +1,6 @@
-import { initMobileMenu }                                     from './menu.js';
-import { initDeviceToggle, initIssueToggle, initBookingForm } from './form.js';
-import { initChatbot }                                        from './chatbot.js';
-import { initAuth }                                           from './auth.js';
+import { initMobileMenu }                                     from './menu.js?v=3';
+import { initDeviceToggle, initIssueToggle, initBookingForm } from './form.js?v=3';
+import { initChatbot }                                        from './chatbot.js?v=3';
 
 function initParallax() {
   const heroBg = document.getElementById('hero-bg');
@@ -88,6 +87,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initSmoothScroll();
   initChatbot();
-  initAuth();
   initCountUp();
 });
