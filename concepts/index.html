@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireless website concepts</title>
+<meta name="claude:search" content="A chooser page presenting four complete minimalist website concepts for a phone and laptop repair shop: a light product-led design, a dark cinematic design a soft panel-based design and a bento-grid design. Each card shows a homepage preview and opens a full four-page site with home, services, about and contact pages.">
+<link rel="icon" href="../assets/images/logo-mark.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<style>
+/*
+VOICE: a calm presentation table. IDEA: three proofs laid side by side for a client to pick.
+PICTURE: real screenshots of each homepage. COLOUR and TYPE: white, ink, Wireless red; Inter.
+LAYOUT: short intro, three equal cards, stacked on phones.
+*/
+:root{--ink:#111;--mute:#6b6b72;--line:#e7e7ea;--red:oklch(.5 .2 24);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;width:100%}
+.w{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,88px) 24px}
+.top{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.03em;font-size:18px}.top img{height:24px;width:auto}
+h1{font-size:clamp(36px,5vw,56px);line-height:1.04;letter-spacing:-.045em;margin:40px 0 0;max-width:14em;text-wrap:balance}
+.lead{color:var(--mute);margin-top:16px;max-width:38em}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px}
+.c{border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.c:hover{transform:translateY(-4px);box-shadow:0 24px 48px -24px rgba(0,0,0,.25)}
+.shot{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#f5f5f7}.shot img{height:100%;object-fit:cover;object-position:top}
+.m{padding:24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.m h2{margin:0;font-size:22px;letter-spacing:-.03em}.m p{margin:0;color:var(--mute);font-size:16px;flex:1}
+.m span{font-size:14px;font-weight:600;color:var(--red);display:flex;align-items:center;gap:6px;margin-top:8px}
+.note{margin-top:40px;color:var(--mute);font-size:15px}
+@media(max-width:900px){.g{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><div class="w">
+<div class="top"><img src="../assets/images/logo-mark.png" alt="">wireless</div>
+<h1>Four website directions to choose from.</h1>
+<p class="lead">Each one is a complete site with Home, Services, About and Contact pages, using the same content, photos and WhatsApp booking. Open one, click through it, and pick the feel you like best.</p>
+<div class="g"><a class="c" href="clean/index.html"><div class="shot"><img src="clean/preview.jpg" alt="A · Clean homepage preview"></div>
+<div class="m"><h2>A · Clean</h2><p>Light and product-led. White space, soft grey trays, rounded photography. Closest to Apple's own feel.</p><span>Typeface: Inter · 4 pages <i class="ph ph-arrow-right"></i></span></div></a><a class="c" href="noir/index.html"><div class="shot"><img src="noir/preview.jpg" alt="B · Noir homepage preview"></div>
+<div class="m"><h2>B · Noir</h2><p>Dark and cinematic. Full-bleed workshop photography, red accents, bold service cards.</p><span>Typeface: Manrope · 4 pages <i class="ph ph-arrow-right"></i></span></div></a><a class="c" href="studio/index.html"><div class="shot"><img src="studio/preview.jpg" alt="C · Studio homepage preview"></div>
+<div class="m"><h2>C · Studio</h2><p>Soft and friendly. Rounded grey panels, one red colour block, black pill buttons and device icons.</p><span>Typeface: Onest · 4 pages <i class="ph ph-arrow-right"></i></span></div></a><a class="c" href="bento/index.html"><div class="shot"><img src="bento/preview.jpg" alt="D · Bento homepage preview"></div>
+<div class="m"><h2>D · Bento</h2><p>Modern and centred. Floating pill menu, services as photo tiles in a bento grid, big centred headlines.</p><span>Typeface: Geist · 4 pages <i class="ph ph-arrow-right"></i></span></div></a></div>
+<p class="note">Team photos are left out until real staff photos are available. Booking opens WhatsApp with the customer's details filled in.</p>
+</div></body></html>
